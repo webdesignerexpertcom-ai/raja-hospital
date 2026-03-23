@@ -2,68 +2,129 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --brand-blue: #1E3A8A;
-  --brand-teal: #14B8A6;
-  --brand-green: #22C55E;
-  --brand-bg: #F9FAFB;
-  --brand-dark: #111827;
-  --brand-red: #EF4444;
-}
+@layer base {
+  :root {
+    /* Refined Clinical Palette (Modern, Trustworthy, Deep) */
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    
+    --primary: 221 83% 45%; /* Deep Clinical Blue */
+    --primary-foreground: 210 40% 98%;
+    
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    
+    --muted: 214 32% 91%;
+    --muted-foreground: 215 16% 47%;
+    
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
 
-html {
-  scroll-behavior: smooth;
-}
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221 83% 45%;
+    
+    --radius: 1rem;
 
-body {
-  @apply font-body text-brand-dark bg-brand-bg antialiased;
-}
+    /* Shadow System for Visual Depth */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    --shadow-premium: 0 30px 60px -12px rgba(15, 23, 42, 0.08), 0 18px 36px -18px rgba(15, 23, 42, 0.12);
+  }
 
-h1, h2, h3, h4, .font-heading {
-  @apply font-heading font-bold;
-}
+  .dark {
+    --background: 222 47% 4%;
+    --foreground: 210 40% 98%;
+    
+    --card: 222 47% 6%;
+    --card-foreground: 210 40% 98%;
+    
+    --primary: 217 91% 60%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    
+    --muted: 217 32% 17%;
+    --muted-foreground: 215 20% 65%;
+    
+    --border: 217 32% 20%;
+    --input: 217 32% 20%;
+    --ring: 224 76% 48%;
 
-.gradient-text {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-blue to-brand-teal;
-}
+    --shadow-premium: 0 30px 60px -12px rgba(0, 0, 0, 0.4), 0 18px 36px -18px rgba(0, 0, 0, 0.3);
+  }
 
-.btn-primary {
-  @apply bg-gradient-to-r from-brand-blue to-brand-teal text-white px-8 py-3.5 rounded-full font-semibold shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 active:scale-95 inline-flex items-center gap-2;
-}
-
-.btn-outline {
-  @apply border-2 border-brand-teal text-brand-teal px-8 py-3.2 rounded-full font-semibold hover:bg-brand-teal hover:text-white transition-all duration-300 inline-flex items-center gap-2;
-}
-
-.section-label {
-  @apply inline-block bg-brand-teal/10 text-brand-teal px-4 py-1 rounded-full text-sm font-bold uppercase tracking-wider mb-4;
-}
-
-.section-title {
-  @apply text-3xl md:text-4xl lg:text-5xl mb-6;
-}
-
-.section-subtitle {
-  @apply text-lg text-gray-600 max-w-2xl mx-auto mb-12 leading-relaxed;
-}
-
-.container {
-  @apply max-width-[1280px] mx-auto px-6;
-}
-
-/* Glassmorphism Card */
-.glass-card {
-  @apply bg-white/70 backdrop-blur-md border border-white/40 shadow-xl rounded-2xl p-8;
-}
-
-/* Animations */
-@layer utilities {
-  .animate-fade-up {
-    animation: fadeUp 0.6s ease forwards;
+  body {
+    @apply bg-background text-foreground selection:bg-primary/20 antialiased font-inter;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }
 
-@keyframes fadeUp {
-  0% { opacity: 0; transform: translateY(30px); }
-  100% { opacity: 1; transform: translateY(0); }
+@layer components {
+  .glass-panel {
+    @apply bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-white/40 dark:border-white/5 shadow-premium;
+  }
+
+  .glass-card {
+    @apply bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-white/5 shadow-md hover:shadow-premium hover:-translate-y-1.5 transition-all duration-500 rounded-[2rem] p-10;
+  }
+
+  .btn-premium {
+    @apply px-10 py-4.5 bg-primary text-primary-foreground rounded-2xl font-bold shadow-xl shadow-primary/20 hover:shadow-primary/40 hover:-translate-y-1 transition-all duration-300 active:scale-95 disabled:opacity-50 flex items-center justify-center gap-3 uppercase tracking-widest text-[10px];
+  }
+
+  .btn-outline {
+    @apply px-10 py-4.5 bg-transparent border-2 border-slate-200 dark:border-white/10 text-foreground rounded-2xl font-bold hover:bg-slate-50 dark:hover:bg-white/5 transition-all duration-300 active:scale-95 flex items-center justify-center gap-3 uppercase tracking-widest text-[10px];
+  }
+
+  .section-label {
+    @apply inline-flex items-center px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.3em] bg-primary/5 text-primary mb-8 border border-primary/10;
+  }
+
+  .input-stunning {
+    @apply w-full px-8 py-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-2xl focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all placeholder:text-slate-400 font-bold text-sm shadow-sm;
+  }
+}
+
+/* Enhanced Typography Hierarchy */
+h1 { @apply text-6xl lg:text-8xl font-black tracking-tighter leading-[0.9] text-slate-900 dark:text-white; }
+h2 { @apply text-5xl lg:text-6xl font-black tracking-tight leading-[1] text-slate-900 dark:text-white; }
+h3 { @apply text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-800 dark:text-slate-100; }
+
+/* Custom Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-30px); }
+}
+
+.animate-float {
+  animation: float 8s ease-in-out infinite;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.1; transform: scale(1); }
+  50% { opacity: 0.2; transform: scale(1.1); }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 10s ease-in-out infinite;
+}
+
+/* Clutter Reduction Utilities */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

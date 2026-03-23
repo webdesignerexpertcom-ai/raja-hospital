@@ -4,13 +4,14 @@ import './globals.css'
 import Header from '@/components/frontend/Header'
 import Footer from '@/components/frontend/Footer'
 import FloatingButtons from '@/components/frontend/FloatingButtons'
+import MeshBackground from '@/components/frontend/MeshBackground'
 import { Toaster } from 'react-hot-toast'
 import connectDB from '@/lib/mongodb'
 import Seo from '@/lib/models/Seo'
 
 const poppins = Poppins({ 
   subsets: ['latin'], 
-  weight: ['400', '600', '700', '800'],
+  weight: ['400', '500', '600', '700', '800', '900'],
   variable: '--font-poppins' 
 })
 
@@ -24,9 +25,9 @@ export async function generateMetadata(): Promise<Metadata> {
     await connectDB()
     const seo = await Seo.findOne({ page: 'home' })
     return {
-      title: seo?.title || 'Raja Hospital – Compassionate Care You Can Trust',
-      description: seo?.description || '24/7 multi-specialty healthcare in Hyderabad.',
-      keywords: seo?.keywords || 'hospital, hyderabad, maternity, emergency',
+      title: seo?.title || 'Raja Hospital | Compassionate Multi-Specialty Care',
+      description: seo?.description || 'Leading healthcare provider in Hyderabad with 24/7 emergency services.',
+      keywords: seo?.keywords || 'hospital, hyderabad, health, emergency',
     }
   } catch {
     return {
@@ -43,9 +44,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${poppins.variable} ${inter.variable} font-body`}>
+      <body className={`${poppins.variable} ${inter.variable} font-body overflow-x-hidden min-h-screen relative`}>
+        <MeshBackground />
         <Header />
-        <main>{children}</main>
+        <main className="relative z-10">{children}</main>
         <Footer />
         <FloatingButtons />
         <Toaster position="bottom-right" />

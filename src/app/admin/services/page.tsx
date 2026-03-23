@@ -1,7 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { toast } from 'react-hot-toast'
-import { FaPlus, FaTrash, FaEdit, FaTimes } from 'react-icons/fa'
+import { FaPlus, FaTrash, FaEdit, FaTimes, FaStethoscope, FaArrowRight, FaShieldAlt, FaRocket, FaEye } from 'react-icons/fa'
 
 export default function AdminServicesPage() {
   const [services, setServices] = useState<any[]>([])
@@ -37,27 +37,27 @@ export default function AdminServicesPage() {
         body: JSON.stringify(formData),
       })
       if (res.ok) {
-        toast.success(editingId ? 'Service updated' : 'Service added')
+        toast.success(editingId ? 'Clinical Record Refined' : 'New Specialty Synchronized')
         setShowForm(false)
         setEditingId(null)
         setFormData({ title: '', description: '', icon: '🩺', order: 0, active: true })
         fetchServices()
       }
     } catch {
-      toast.error('Operation failed')
+      toast.error('Clinical OS Protocol Failure')
     }
   }
 
   const handleDelete = async (id: string) => {
-    if (!confirm('Are you sure?')) return
+    if (!confirm('Proceed with clinical record erasure?')) return
     try {
       const res = await fetch(`/api/admin/services/${id}`, { method: 'DELETE' })
       if (res.ok) {
-        toast.success('Deleted')
+        toast.success('Clinical Record Erased')
         fetchServices()
       }
     } catch {
-      toast.error('Delete failed')
+      toast.error('Erasure Operation Failed')
     }
   }
 
@@ -73,79 +73,133 @@ export default function AdminServicesPage() {
     setShowForm(true)
   }
 
-  if (loading) return <div>Loading...</div>
+  if (loading) return (
+    <div className="flex items-center justify-center min-h-[400px]">
+      <div className="w-12 h-12 border-4 border-primary/10 border-t-primary rounded-full animate-spin" />
+    </div>
+  )
 
   return (
-    <div className="space-y-10 animate-fade-up">
-      <div className="flex items-center justify-between">
+    <div className="max-w-7xl mx-auto space-y-12 animate-fade-up">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
         <div>
-          <h1 className="text-2xl font-bold text-brand-dark">Manage Services</h1>
-          <p className="text-sm text-gray-500 mt-1">Add, update, or remove medical specialties shown on the site.</p>
+          <div className="section-label">Inventory Architecture</div>
+          <h1 className="text-5xl font-black tracking-tighter text-foreground mb-3">Clinical <span className="text-primary italic font-serif">Services.</span></h1>
+          <p className="text-xl text-muted-foreground font-medium">Coordinate the elite medical specialties and surgical offerings of the institution.</p>
         </div>
         {!showForm && (
-          <button onClick={() => setShowForm(true)} className="btn-primary py-2.5">
-            <FaPlus className="mr-2" /> Add Service
+          <button onClick={() => setShowForm(true)} className="btn-premium px-10 py-5 flex items-center gap-3">
+            <FaPlus className="text-sm" /> Add Clinical Specialty
           </button>
         )}
       </div>
 
       {showForm && (
-        <form onSubmit={handleSubmit} className="bg-white p-8 rounded-3xl shadow-xl border border-brand-teal/20 space-y-6 relative animate-fade-up">
-           <button onClick={() => setShowForm(false)} className="absolute top-6 right-6 text-gray-400 hover:text-brand-red"><FaTimes /></button>
-           <h3 className="text-xl font-bold text-brand-blue mb-4">{editingId ? 'Edit Service' : 'Add New Service'}</h3>
-           
-           <div className="grid md:grid-cols-2 gap-6">
-              <div className="space-y-1">
-                <label className="text-xs font-bold text-gray-400 uppercase tracking-widest ml-1">Service Title</label>
-                <input required value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} className="w-full px-4 py-3 rounded-xl border border-gray-100 bg-gray-50 focus:bg-white focus:border-brand-teal outline-none transition-all" />
-              </div>
-              <div className="space-y-1">
-                <label className="text-xs font-bold text-gray-400 uppercase tracking-widest ml-1">Icon (Emoji or SVG path)</label>
-                <input required value={formData.icon} onChange={e => setFormData({...formData, icon: e.target.value})} className="w-full px-4 py-3 rounded-xl border border-gray-100 bg-gray-50 focus:bg-white focus:border-brand-teal outline-none transition-all" />
-              </div>
-           </div>
+        <div className="relative animate-fade-up">
+          <form onSubmit={handleSubmit} className="glass-panel p-10 lg:p-16 space-y-12 relative overflow-hidden border-none shadow-premium">
+             <div className="absolute top-0 right-0 w-80 h-80 bg-primary/5 rounded-full blur-[100px] -mr-40 -mt-40" />
+             
+             <button type="button" onClick={() => setShowForm(false)} className="absolute top-10 right-10 w-12 h-12 flex items-center justify-center rounded-2xl bg-slate-50 dark:bg-white/5 text-muted-foreground hover:text-red-500 hover:bg-red-500/10 transition-all duration-500 shadow-sm z-20">
+               <FaTimes />
+             </button>
+             
+             <div className="relative z-10">
+               <div className="flex items-center gap-5 mb-14">
+                 <div className="w-14 h-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center text-3xl shadow-lg animate-float">
+                   <FaStethoscope />
+                 </div>
+                 <div>
+                   <h3 className="text-3xl font-black text-foreground tracking-tight">{editingId ? 'Refine Specialty Protocol' : 'Initialize Clinical Service'}</h3>
+                   <div className="text-[10px] font-black text-primary uppercase tracking-[0.3em] mt-1.5 opacity-60">Record Definition Authority</div>
+                 </div>
+               </div>
+               
+               <div className="grid lg:grid-cols-2 gap-12">
+                  <div className="space-y-10">
+                    <div className="space-y-4">
+                      <label className="text-[10px] font-black text-primary uppercase tracking-[0.3em] ml-1">Specialty Identity</label>
+                      <input required value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} className="input-stunning" placeholder="e.g. Advanced Cardiology" />
+                    </div>
+                    <div className="space-y-4">
+                      <label className="text-[10px] font-black text-primary uppercase tracking-[0.3em] ml-1">Visual Symbol (Clinical Glyph)</label>
+                      <input required value={formData.icon} onChange={e => setFormData({...formData, icon: e.target.value})} className="input-stunning" placeholder="🩺" />
+                    </div>
+                  </div>
 
-           <div className="space-y-1">
-              <label className="text-xs font-bold text-gray-400 uppercase tracking-widest ml-1">Short Description</label>
-              <textarea rows={3} required value={formData.description} onChange={e => setFormData({...formData, description: e.target.value})} className="w-full px-4 py-3 rounded-xl border border-gray-100 bg-gray-50 focus:bg-white focus:border-brand-teal outline-none transition-all resize-none" />
-           </div>
+                  <div className="space-y-4">
+                    <label className="text-[10px] font-black text-primary uppercase tracking-[0.3em] ml-1">Clinical Overview Architecture</label>
+                    <textarea rows={6} required value={formData.description} onChange={e => setFormData({...formData, description: e.target.value})} className="input-stunning resize-none h-[184px] py-6" placeholder="Articulate the comprehensive clinical scope..." />
+                  </div>
+               </div>
 
-           <div className="flex items-center gap-8">
-              <div className="flex items-center gap-2">
-                 <input type="checkbox" checked={formData.active} onChange={e => setFormData({...formData, active: e.target.checked})} className="w-5 h-5 rounded text-brand-teal" />
-                 <span className="text-sm font-bold text-gray-600">Visible on Website</span>
-              </div>
-              <div className="flex items-center gap-3">
-                 <span className="text-sm font-bold text-gray-600">Sort Order:</span>
-                 <input type="number" value={formData.order} onChange={e => setFormData({...formData, order: parseInt(e.target.value)})} className="w-20 px-3 py-1 rounded-lg border border-gray-200" />
-              </div>
-           </div>
+               <div className="flex flex-col lg:flex-row items-center justify-between gap-10 mt-14 pt-12 border-t border-slate-100 dark:border-white/5">
+                  <div className="flex items-center gap-12">
+                    <label className="flex items-center gap-4 cursor-pointer group">
+                       <input type="checkbox" checked={formData.active} onChange={e => setFormData({...formData, active: e.target.checked})} className="w-8 h-8 rounded-2xl text-primary border-slate-200 dark:border-white/10 focus:ring-primary/20 transition-all bg-white dark:bg-slate-900 shadow-inner" />
+                       <div>
+                         <div className="text-sm font-black text-foreground group-hover:text-primary transition-colors">Universal Visibility</div>
+                         <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Public Clinical Pipe</div>
+                       </div>
+                    </label>
+                    <div className="flex items-center gap-6 glass-panel border-none bg-slate-50 dark:bg-white/5 px-8 py-4 rounded-[2rem] shadow-inner">
+                       <span className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.3em]">Sequence:</span>
+                       <input type="number" value={formData.order} onChange={e => setFormData({...formData, order: parseInt(e.target.value)})} className="w-20 bg-transparent text-lg font-black text-primary outline-none border-none text-center" />
+                    </div>
+                  </div>
 
-           <button type="submit" className="btn-primary w-full md:w-auto px-10">
-              {editingId ? 'Update Service' : 'Add Service'}
-           </button>
-        </form>
+                  <button type="submit" className="btn-premium px-14 py-6 text-sm flex items-center gap-4 group">
+                    {editingId ? 'Refine Protocol' : 'Launch Specialty'} <FaRocket className="group-hover:translate-x-1 transition-transform" />
+                  </button>
+               </div>
+             </div>
+          </form>
+        </div>
       )}
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
         {services.map((s) => (
-          <div key={s._id} className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col group">
-             <div className="flex items-start justify-between mb-4">
-                <div className="w-12 h-12 bg-brand-bg rounded-xl flex items-center justify-center text-2xl">{s.icon}</div>
-                <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                   <button onClick={() => startEdit(s)} className="p-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100"><FaEdit /></button>
-                   <button onClick={() => handleDelete(s._id)} className="p-2 bg-red-50 text-red-600 rounded-lg hover:bg-red-100"><FaTrash /></button>
+          <div key={s._id} className="glass-panel group relative overflow-hidden transition-all duration-700 hover:-translate-y-4 border-none shadow-premium bg-white dark:bg-slate-900">
+             {/* Dynamic Background */}
+             <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl -mr-16 -mt-16 transition-transform group-hover:scale-150 duration-1000" />
+             
+             <div className="flex items-start justify-between mb-10 relative z-10">
+                <div className="w-20 h-20 glass-panel border-primary/20 bg-slate-50 dark:bg-white/5 shadow-xl shadow-primary/5 rounded-[2rem] flex items-center justify-center text-4xl transition-all duration-700 group-hover:rotate-6 group-hover:scale-110">
+                  {s.icon}
+                </div>
+                <div className="flex gap-3 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0">
+                   <button onClick={() => startEdit(s)} className="w-12 h-12 glass-panel border-none bg-blue-500/10 text-blue-500 rounded-2xl hover:bg-blue-500 hover:text-white transition-all duration-300 flex items-center justify-center shadow-lg"><FaEdit /></button>
+                   <button onClick={() => handleDelete(s._id)} className="w-12 h-12 glass-panel border-none bg-red-500/10 text-red-500 rounded-2xl hover:bg-red-500 hover:text-white transition-all duration-300 flex items-center justify-center shadow-lg"><FaTrash /></button>
                 </div>
              </div>
-             <h3 className="font-bold text-brand-dark mb-2">{s.title}</h3>
-             <p className="text-sm text-gray-500 line-clamp-2 mb-4">{s.description}</p>
-             <div className="mt-auto flex items-center justify-between text-[10px] uppercase font-bold tracking-widest pt-4 border-t border-gray-50">
-                <span className={s.active ? 'text-green-500' : 'text-gray-400'}>{s.active ? 'Active' : 'Hidden'}</span>
-                <span className="text-gray-400">Order: {s.order}</span>
+             
+             <div className="relative z-10">
+                <h3 className="text-2xl font-black text-foreground mb-4 tracking-tighter group-hover:text-primary transition-colors duration-500">{s.title}</h3>
+                <p className="text-sm text-muted-foreground font-medium leading-relaxed line-clamp-3 mb-10 group-hover:text-foreground transition-colors duration-500">{s.description}</p>
+                
+                <div className="pt-8 border-t border-slate-100 dark:border-white/5 flex items-center justify-between">
+                   <div className={`flex items-center gap-2 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.2em] ${s.active ? 'bg-emerald-500/10 text-emerald-500' : 'bg-slate-100 dark:bg-white/5 text-muted-foreground'}`}>
+                    <span className={`w-2 h-2 rounded-full ${s.active ? 'bg-emerald-500 animate-pulse' : 'bg-muted-foreground'}`} />
+                    {s.active ? 'Clinical Pipeline Live' : 'Protocol Suspended'}
+                   </div>
+                   <div className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.3em] opacity-40 italic">
+                    Node ID #{s.order}
+                   </div>
+                </div>
              </div>
           </div>
         ))}
+        {!showForm && (
+           <button onClick={() => setShowForm(true)} className="h-[360px] border-2 border-dashed border-slate-200 dark:border-white/10 rounded-[3rem] flex flex-col items-center justify-center gap-5 text-muted-foreground/30 hover:border-primary/40 hover:text-primary hover:bg-primary/5 transition-all duration-700 group">
+              <div className="w-16 h-16 rounded-[1.75rem] glass-panel border-none bg-slate-50 dark:bg-white/5 flex items-center justify-center text-muted-foreground transition-all duration-500 group-hover:scale-125 group-hover:bg-primary/10 group-hover:text-primary shadow-inner">
+                 <FaPlus className="text-2xl" />
+              </div>
+              <div className="text-center">
+                <span className="text-[11px] font-black uppercase tracking-[0.3em]">Register Specialty</span>
+              </div>
+           </button>
+        )}
       </div>
     </div>
   )
 }
+

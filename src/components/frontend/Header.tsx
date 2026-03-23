@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { FaPhoneAlt, FaBars, FaTimes } from 'react-icons/fa'
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -12,50 +13,79 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  const navLinks = [
+    { name: 'Identity', href: '#about' },
+    { name: 'Clinical', href: '#services' },
+    { name: 'Advantage', href: '#whyus' },
+    { name: 'Testimonials', href: '#reviews' },
+    { name: 'Gallery', href: '#gallery' },
+    { name: 'Contact', href: '#contact' },
+  ]
+
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white/90 backdrop-blur-md shadow-md py-3' : 'bg-transparent py-5'}`}>
-      <div className="container flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-brand-blue text-white rounded-lg flex items-center justify-center font-bold text-xl">R</div>
+    <header className={`fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-7xl transition-all duration-500 ${isScrolled ? 'top-4' : 'top-8'}`}>
+      <div className={`glass-panel px-6 py-4 lg:px-10 flex items-center justify-between rounded-[2rem] border-white/40 dark:border-white/5 transition-all duration-500 ${isScrolled ? 'shadow-2xl shadow-primary/10 py-3' : ''}`}>
+        <Link href="/" className="flex items-center gap-5 group">
+          <div className="w-12 h-12 bg-primary text-white rounded-2xl flex items-center justify-center font-black text-2xl shadow-xl shadow-primary/20 group-hover:scale-110 transition-transform duration-700">R</div>
           <div className="flex flex-col">
-            <span className={`text-xl font-bold leading-tight ${isScrolled ? 'text-brand-blue' : 'text-white'}`}>Raja Hospital</span>
-            <span className={`text-[10px] uppercase tracking-widest ${isScrolled ? 'text-brand-teal' : 'text-brand-teal'}`}>రాజా హాస్పిటల్ · Hyderabad</span>
+            <div className="flex items-center gap-3">
+               <span className="text-2xl font-black tracking-tighter text-foreground leading-none">Raja Hospital</span>
+               <span className="text-sm font-black text-primary/40 leading-none">|</span>
+               <span className="text-lg font-bold text-primary tracking-tight leading-none italic font-serif">రాజా హాస్పిటల్</span>
+            </div>
+            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground mt-2 opacity-60">Hyderabad · Center of Excellence</span>
           </div>
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-8">
-          {['About', 'Services', 'Why Us', 'Reviews', 'Gallery', 'Contact'].map(item => (
+        <nav className="hidden lg:flex items-center gap-10">
+          {navLinks.map(link => (
             <Link 
-              key={item} 
-              href={`#${item.toLowerCase().replace(' ', '')}`} 
-              className={`font-medium transition-colors hover:text-brand-teal ${isScrolled ? 'text-brand-dark' : 'text-white'}`}
+              key={link.name} 
+              href={link.href} 
+              className="text-xs font-black uppercase tracking-widest text-muted-foreground hover:text-primary transition-all duration-300 relative group"
             >
-              {item}
+              {link.name}
+              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
             </Link>
           ))}
-          <a href="tel:+914012345678" className="btn-primary py-2.5 px-6 text-sm">📞 Call Now</a>
+          <div className="h-6 w-[1px] bg-slate-200 dark:bg-white/10 mx-2" />
+          <a href="tel:+914012345678" className="btn-premium px-6 py-2.5 text-xs">
+            <FaPhoneAlt className="text-[10px]" /> Call Center
+          </a>
         </nav>
 
-        {/* Mobile Hamburger */}
+        {/* Mobile Menu Toggle */}
         <button 
-          className="lg:hidden flex flex-col gap-1.5"
+          className="lg:hidden w-10 h-10 flex items-center justify-center text-foreground"
           onClick={() => setIsMenuOpen(true)}
         >
-          <span className={`w-6 h-0.5 ${isScrolled ? 'bg-brand-dark' : 'bg-white'}`}></span>
-          <span className={`w-6 h-0.5 ${isScrolled ? 'bg-brand-dark' : 'bg-white'}`}></span>
-          <span className={`w-6 h-0.5 ${isScrolled ? 'bg-brand-dark' : 'bg-white'}`}></span>
+          <FaBars className="text-2xl" />
         </button>
       </div>
 
       {/* Mobile Menu Overlay */}
-      <div className={`fixed inset-0 bg-brand-dark/95 z-[60] flex flex-col items-center justify-center gap-8 transition-transform duration-500 ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
-        <button className="absolute top-8 right-8 text-white text-3xl" onClick={() => setIsMenuOpen(false)}>✕</button>
-        {['About', 'Services', 'Why Us', 'Reviews', 'Gallery', 'Contact'].map(item => (
-          <Link key={item} href={`#${item.toLowerCase().replace(' ', '')}`} className="text-white text-2xl font-bold" onClick={() => setIsMenuOpen(false)}>{item}</Link>
+      <div className={`fixed inset-0 bg-background/98 backdrop-blur-2xl z-[60] flex flex-col items-center justify-center gap-10 transition-all duration-700 ${isMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
+        <button className="absolute top-10 right-10 text-foreground text-3xl" onClick={() => setIsMenuOpen(false)}>
+          <FaTimes />
+        </button>
+        
+        <div className="w-16 h-16 bg-primary text-white rounded-3xl flex items-center justify-center font-black text-3xl shadow-2xl shadow-primary/20 mb-4 transition-transform duration-700 hover:rotate-12">R</div>
+
+        {navLinks.map(link => (
+          <Link 
+            key={link.name} 
+            href={link.href} 
+            className="text-3xl font-black text-foreground tracking-tighter hover:text-primary transition-all"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            {link.name}
+          </Link>
         ))}
-        <a href="tel:+914012345678" className="text-brand-teal text-xl font-bold">📞 +91-40-1234-5678</a>
-        <Link href="#contact" className="btn-primary" onClick={() => setIsMenuOpen(false)}>Book Appointment</Link>
+        
+        <a href="tel:+914012345678" className="btn-premium px-10 py-5 text-lg mt-6">
+          <FaPhoneAlt /> +91 40 1234 5678
+        </a>
       </div>
     </header>
   )

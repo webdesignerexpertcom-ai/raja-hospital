@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import { toast } from 'react-hot-toast'
+import { FaMapMarkerAlt, FaPhoneAlt, FaWhatsapp, FaEnvelope, FaPaperPlane, FaClipboardList, FaCheckCircle } from 'react-icons/fa'
 
 export default function Contact({ info }: { info: any }) {
   const [loading, setLoading] = useState(false)
@@ -18,105 +19,131 @@ export default function Contact({ info }: { info: any }) {
         body: JSON.stringify(data),
       })
       if (res.ok) {
-        toast.success('Message sent successfully!')
+        toast.success('Communication dispatched successfully!')
         ;(e.target as HTMLFormElement).reset()
       } else {
-        toast.error('Failed to send message.')
+        toast.error('Dispatch failed. Please retry.')
       }
     } catch (err) {
-      toast.error('Something went wrong.')
+      toast.error('System synchronization error.')
     } finally {
       setLoading(false)
     }
   }
 
   return (
-    <section id="contact" className="py-24 bg-white">
-      <div className="container">
-        <div className="text-center mb-16">
-          <span className="section-label">Reach Us</span>
-          <h2 className="section-title">
-            Get in Touch <span className="gradient-text">Today</span>
+    <section id="contact" className="py-24 lg:py-44 relative bg-slate-50/30 dark:bg-transparent overflow-hidden">
+      <div className="container relative z-10">
+        <div className="text-center max-w-3xl mx-auto mb-20 animate-fade-up">
+          <div className="section-label">Connect Globally</div>
+          <h2 className="text-gradient mb-8 leading-[1.1]">
+            Seamless <span className="text-primary font-serif italic">Communication.</span>
           </h2>
-          <p className="section-subtitle">
-            We're here 24/7. Reach out to book an appointment, ask a question, or request emergency care.
+          <p className="text-xl text-muted-foreground font-medium">
+            Our specialized coordinators are available 24/7 to manage your medical inquiries with clinical precision.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
-          {/* Left: Info + Map */}
-          <div className="space-y-8 animate-fade-up">
-            <div className="grid sm:grid-cols-2 gap-6">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-stretch">
+          {/* Left: Communication Hub */}
+          <div className="space-y-10 flex flex-col justify-between animate-fade-up">
+            <div className="grid sm:grid-cols-2 gap-4">
                {[
-                 { icon: '📍', label: 'Address', val: info?.address || 'Raja Hospital, Hyderabad, Telangana' },
-                 { icon: '📞', label: 'Phone', val: info?.phone || '+91-40-1234-5678', link: `tel:${info?.phone}` },
-                 { icon: '📱', label: 'WhatsApp', val: info?.whatsapp || '+91-40-1234-5678', link: `https://wa.me/${info?.whatsapp?.replace(/[^0-9]/g, '')}` },
-                 { icon: '✉️', label: 'Email', val: info?.email || 'info@rajahospital.in', link: `mailto:${info?.email}` }
+                 { icon: <FaMapMarkerAlt />, label: 'Location', val: info?.address || 'Hyderabad, Telangana', color: 'text-primary' },
+                 { icon: <FaPhoneAlt />, label: 'Clinical Line', val: info?.phone || '+91 40 1234 5678', link: `tel:${info?.phone}`, color: 'text-emerald-500' },
+                 { icon: <FaWhatsapp />, label: 'Instant Care', val: info?.whatsapp || 'WhatsApp Dispatch', link: `https://wa.me/${info?.whatsapp?.replace(/[^0-9]/g, '')}`, color: 'text-green-500' },
+                 { icon: <FaEnvelope />, label: 'Expert Mail', val: info?.email || 'info@rajahospital.in', link: `mailto:${info?.email}`, color: 'text-blue-500' }
                ].map((c, i) => (
-                 <div key={i} className="bg-brand-bg p-6 rounded-2xl border border-gray-100">
-                    <div className="text-2xl mb-3">{c.icon}</div>
-                    <div className="font-bold text-brand-dark mb-1">{c.label}</div>
+                 <div key={i} className="glass-card flex flex-col p-8 group border-none shadow-premium hover:shadow-primary/5">
+                    <div className={`text-2xl mb-6 transition-transform duration-500 group-hover:scale-125 ${c.color}`}>{c.icon}</div>
+                    <div className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground mb-2">{c.label}</div>
                     {c.link ? (
-                      <a href={c.link} className="text-sm text-gray-500 hover:text-brand-teal transition-colors block break-words">{c.val}</a>
+                      <a href={c.link} className="text-lg font-black text-foreground tracking-tighter hover:text-primary transition-colors block break-words">{c.val}</a>
                     ) : (
-                      <div className="text-sm text-gray-500 leading-relaxed">{c.val}</div>
+                      <div className="text-lg font-black text-foreground tracking-tighter leading-tight">{c.val}</div>
                     )}
                  </div>
                ))}
             </div>
 
-            <div className="rounded-3xl overflow-hidden shadow-lg border border-gray-100 aspect-video relative">
+            <div className="rounded-[3rem] overflow-hidden border-8 border-white dark:border-white/5 shadow-2xl relative flex-grow min-h-[300px] group">
                {info?.mapEmbed ? (
                  <iframe 
                    src={info.mapEmbed}
-                   width="100%" height="100%" style={{ border: 0 }} allowFullScreen loading="lazy" 
+                   width="100%" height="100%" style={{ border: 0, filter: 'grayscale(1) contrast(1.1) brightness(0.95)' }} allowFullScreen loading="lazy" 
                    title="Raja Hospital Location"
+                   className="grayscale hover:grayscale-0 transition-all duration-1000"
                  ></iframe>
                ) : (
-                 <div className="w-full h-full bg-gray-100 flex items-center justify-center text-gray-400 italic">Map not configured</div>
+                 <div className="w-full h-full bg-slate-50 dark:bg-white/5 flex items-center justify-center text-primary/10 italic">Interactive Geo-Matrix Not Configured</div>
                )}
+               {/* Map Overlay Badge */}
+               <div className="absolute top-6 left-6 glass-panel py-2 px-4 rounded-full border-white/40 flex items-center gap-2 animate-float">
+                  <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
+                  <span className="text-[10px] font-black uppercase tracking-widest text-primary">Live Geo-Location</span>
+               </div>
             </div>
           </div>
 
-          {/* Right: Form */}
-          <div className="bg-white p-8 md:p-10 rounded-3xl shadow-2xl border border-gray-50 animate-fade-up" style={{ animationDelay: '0.2s' }}>
-             <h3 className="text-2xl font-bold mb-8 flex items-center gap-3">
-               <span className="w-10 h-10 bg-brand-teal/10 text-brand-teal rounded-lg flex items-center justify-center text-lg">📋</span>
-               Send Us a Message
+          {/* Right: Dispatch Engine */}
+          <div className="glass-panel p-10 lg:p-14 rounded-[4rem] border-white/60 dark:border-white/10 shadow-premium animate-fade-up relative overflow-hidden" style={{ animationDelay: '0.2s' }}>
+             {/* Decorative Form Background */}
+             <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-[80px] -mr-32 -mt-32 pointer-events-none" />
+             
+             <h3 className="text-3xl font-black text-foreground tracking-tight mb-10 flex items-center gap-4">
+               <div className="w-12 h-12 bg-primary/10 text-primary rounded-2xl flex items-center justify-center text-xl">
+                 <FaClipboardList />
+               </div>
+               Clinical Dispatch
              </h3>
-             <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="text-sm font-bold text-brand-blue uppercase tracking-wider ml-1">Full Name *</label>
-                    <input name="name" type="text" required placeholder="John Doe" className="w-full px-5 py-3.5 rounded-xl border border-gray-200 focus:border-brand-teal focus:ring-4 focus:ring-brand-teal/10 outline-none transition-all" />
+
+             <form onSubmit={handleSubmit} className="space-y-8">
+                <div className="grid md:grid-cols-2 gap-8">
+                  <div className="space-y-3">
+                    <label className="text-[10px] font-black text-primary uppercase tracking-[0.25em] ml-1">Identity Details</label>
+                    <input name="name" type="text" required placeholder="Full Name" className="input-stunning" />
                   </div>
-                  <div className="space-y-2">
-                    <label className="text-sm font-bold text-brand-blue uppercase tracking-wider ml-1">Phone Number *</label>
-                    <input name="phone" type="tel" required placeholder="+91 XXXXX XXXXX" className="w-full px-5 py-3.5 rounded-xl border border-gray-200 focus:border-brand-teal focus:ring-4 focus:ring-brand-teal/10 outline-none transition-all" />
+                  <div className="space-y-3">
+                    <label className="text-[10px] font-black text-primary uppercase tracking-[0.25em] ml-1">Contact Protocol</label>
+                    <input name="phone" type="tel" required placeholder="Phone Matrix" className="input-stunning" />
                   </div>
                 </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-bold text-brand-blue uppercase tracking-wider ml-1">Email Address</label>
-                  <input name="email" type="email" placeholder="john@example.com" className="w-full px-5 py-3.5 rounded-xl border border-gray-200 focus:border-brand-teal focus:ring-4 focus:ring-brand-teal/10 outline-none transition-all" />
+                <div className="space-y-3">
+                  <label className="text-[10px] font-black text-primary uppercase tracking-[0.25em] ml-1">Digital Coordinates</label>
+                  <input name="email" type="email" placeholder="Email Address (Optional)" className="input-stunning" />
                 </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-bold text-brand-blue uppercase tracking-wider ml-1">Service Required</label>
-                  <select name="service" className="w-full px-5 py-3.5 rounded-xl border border-gray-200 focus:border-brand-teal focus:ring-4 focus:ring-brand-teal/10 outline-none transition-all bg-white">
-                    <option value="">General Consultation</option>
-                    <option value="maternity">Maternity Care</option>
-                    <option value="pediatrics">Pediatrics</option>
-                    <option value="emergency">Emergency Care</option>
-                    <option value="diagnostics">Diagnostics</option>
+                <div className="space-y-3">
+                  <label className="text-[10px] font-black text-primary uppercase tracking-[0.25em] ml-1">Clinical Department</label>
+                  <select name="service" className="input-stunning appearance-none bg-white dark:bg-slate-900 cursor-pointer">
+                    <option value="">General Medical Inquiry</option>
+                    <option value="maternity">Maternity Center</option>
+                    <option value="pediatrics">Pediatric Unit</option>
+                    <option value="emergency">24/7 Emergency Care</option>
+                    <option value="diagnostics">Clinical Diagnostics</option>
                   </select>
                 </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-bold text-brand-blue uppercase tracking-wider ml-1">Message *</label>
-                  <textarea name="message" required rows={4} placeholder="Describe your concern or query..." className="w-full px-5 py-3.5 rounded-xl border border-gray-200 focus:border-brand-teal focus:ring-4 focus:ring-brand-teal/10 outline-none transition-all resize-none"></textarea>
+                <div className="space-y-3">
+                  <label className="text-[10px] font-black text-primary uppercase tracking-[0.25em] ml-1">Clinical Narrative</label>
+                  <textarea name="message" required rows={4} placeholder="Detailed medical query or concern..." className="input-stunning resize-none py-5"></textarea>
                 </div>
-                <button type="submit" disabled={loading} className="w-full btn-primary justify-center text-lg disabled:opacity-50">
-                  {loading ? 'Sending...' : '📨 Send Message'}
+                <button type="submit" disabled={loading} className="w-full btn-premium py-6 text-lg justify-center gap-4 group disabled:opacity-50">
+                   {loading ? (
+                     <span className="flex items-center gap-2">
+                       <span className="animate-spin text-2xl">⚡</span> Synchronizing...
+                     </span>
+                   ) : (
+                     <>
+                       Dispatch Message <FaPaperPlane className="text-base group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                     </>
+                   )}
                 </button>
              </form>
+             
+             {/* Security Badge */}
+             <div className="mt-10 flex items-center justify-center gap-2 text-muted-foreground opacity-60">
+                <FaCheckCircle className="text-emerald-500" />
+                <span className="text-[9px] font-black uppercase tracking-[0.25em]">256-Bit SSL Cloud-Secured Dispatch</span>
+             </div>
           </div>
         </div>
       </div>
